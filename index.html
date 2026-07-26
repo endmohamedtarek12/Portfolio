@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mohamed Tarek — Network Engineer & CCNA Trainee. Interactive Network Operations Center portfolio." />
+  <meta name="theme-color" content="#050505" />
+  <meta name="color-scheme" content="dark only" />
+  <meta name="keywords" content="network engineer, CCNA, cisco, networking, portfolio, mohamed tarekh" />
+  <title>NOC | Mohamed Tarek — Network Engineer</title>
+
+  <!-- Preload & Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Libraries -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ══════════════════════════════════════════════
+       BOOT LOADING SCREEN
+       ══════════════════════════════════════════════ -->
+  <div class="boot-screen" id="bootScreen">
+    <div class="boot-terminal" id="bootTerminal">
+      <div class="boot-line">NOC v3.2.1 — Network Operations Center</div>
+      <div class="boot-line">Initializing secure kernel...</div>
+      <div class="boot-line">Loading routing tables...</div>
+      <div class="boot-line">Establishing BGP peers...</div>
+      <div class="boot-line">Synchronizing OSPF databases...</div>
+      <div class="boot-line">Starting NOC dashboard services...</div>
+      <div class="boot-line boot-ok">✓ System ready. Welcome, Operator.</div>
+    </div>
+    <div class="boot-progress"><div class="boot-bar" id="bootBar"></div></div>
+    <div class="boot-status" id="bootStatus">ACCESS GRANTED</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       CURSOR GLOW
+       ══════════════════════════════════════════════ -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- ══════════════════════════════════════════════
+       THREE.JS 3D CANVAS (Globe)
+       ══════════════════════════════════════════════ -->
+  <canvas id="globeCanvas"></canvas>
+
+  <!-- ══════════════════════════════════════════════
+       PARTICLES.JS CONTAINER
+       ══════════════════════════════════════════════ -->
+  <div id="particles-js"></div>
+
+  <!-- ══════════════════════════════════════════════
+       HEADER — NOC COMMAND BAR
+       ══════════════════════════════════════════════ -->
+  <header class="noc-header">
+    <div class="noc-header-inner">
+      <a class="noc-brand" href="#home">
+        <span class="noc-brand-icon">⬡</span>
+        <span class="noc-brand-text"><em>Mohamed</em> Tarek</span>
+        <span class="noc-badge">NETWORK ENGINEER</span>
+      </a>
+      <nav class="noc-nav">
+        <a href="#terminal" class="noc-nav-link">TERMINAL</a>
+        <a href="#topology" class="noc-nav-link">TOPOLOGY</a>
+        <a href="#stats" class="noc-nav-link">METRICS</a>
+        <a href="#timeline" class="noc-nav-link">TIMELINE</a>
+        <a href="#frontend-projects" class="noc-nav-link">FRONTEND</a>
+        <a href="#about" class="noc-nav-link">ABOUT</a>
+        <a href="#contact" class="noc-nav-link">CONTACT</a>
+      </nav>
+      <div class="noc-status-indicator">
+        <span class="status-dot"></span>
+        <span class="status-text">SYSTEM ONLINE</span>
+      </div>
+      <button class="noc-mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════
+       MAIN CONTENT
+       ══════════════════════════════════════════════ -->
+  <main>
+    <!-- ─── HERO / NOC COMMAND CENTER ─── -->
+    <section id="home" class="section hero-section">
+      <div class="hero-grid">
+        <div class="hero-globe" id="heroGlobe">
+          <div class="globe-overlay"></div>
+          <div class="globe-ring"></div>
+          <div class="profile-photo-wrapper">
+            <div class="profile-photo-frame">
+<img src="5994326104178626048.jpg" alt="Mohamed Tarek" class="profile-photo" />
+            </div>
+            <div class="profile-ring-glow"></div>
+          </div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-badge" data-anim="fade-up">
+            <span class="badge-pulse"></span>
+            NETWORK OPERATIONS CENTER
+          </div>
+          <h1 class="hero-title" data-anim="fade-up">
+            Building high-performance<br />
+            <span class="gradient-text">network infrastructure</span>
+          </h1>
+          <p class="hero-desc" data-anim="fade-up">
+            Mohamed Tarek — Network Engineer, CCNA trainee, and Computer Science student 
+            passionate about routing, switching, security, scalable infrastructure, and Frontend Developer
+          </p>
+          <div class="hero-actions" data-anim="fade-up">
+            <a href="#terminal" class="btn btn-primary">
+              <span class="btn-icon">⌨</span> Launch Terminal
+            </a>
+            <a href="Cv.pdf" download class="btn btn-secondary">
+              <span class="btn-icon">⬇</span> Download CV
+            </a>
+          </div>
+          <div class="hero-metrics" data-anim="fade-up">
+            <div class="metric-chip"><span class="metric-num" data-count="8">0</span><span class="metric-label">Network Labs</span></div>
+            <div class="metric-chip"><span class="metric-num" data-count="5">0</span><span class="metric-label">Projects</span></div>
+            <div class="metric-chip"><span class="metric-num" data-count="3">0</span><span class="metric-label">Domains</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── INTERACTIVE TERMINAL ─── -->
+    <section id="terminal" class="section terminal-section">
+      <div class="section-label" data-anim="fade-up">
+        <span class="label-line"></span>
+        <span class="label-text">INTERACTIVE SHELL</span>
+        <span class="label-line"></span>
+      </div>
+      <h2 class="section-title" data-anim="fade-up">NOC Command Terminal</h2>
+      <p class="section-desc" data-anim="fade-up">Type <kbd>help</kbd> to see available commands</p>
+
+      <div class="terminal-window" data-anim="fade-up">
+        <div class="terminal-header">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+          <span class="terminal-title">operator@noc:~</span>
+        </div>
+        <div class="terminal-body" id="terminalBody">
+          <div class="terminal-output">
+            <span class="output-line welcome">
+              ╔══════════════════════════════════════╗<br />
+              ║  NETWORK OPERATIONS CENTER v3.2.1    ║<br />
+              ║  Type <span class="cmd-highlight">help</span> to begin.              ║<br />
+              ╚══════════════════════════════════════╝
+            </span>
+          </div>
+          <div class="terminal-input-line">
+            <span class="prompt">operator@noc:~$</span>
+            <input type="text" class="terminal-input" id="terminalInput" autofocus spellcheck="false" autocomplete="off" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── NETWORK TOPOLOGY ─── -->
+    <section id="topology" class="section topology-section">
+      <div class="section-label" data-anim="fade-up">
+        <span class="label-line"></span>
+        <span class="label-text">NETWORK INFRASTRUCTURE</span>
+        <span class="label-line"></span>
+      </div>
+      <h2 class="section-title" data-anim="fade-up">Interactive Network Topology</h2>
+      <p class="section-desc" data-anim="fade-up">Click any device to learn about my experience</p>
+
+      <div class="topology-container" data-anim="fade-up">
+        <!-- Connection lines canvas overlay -->
+        <canvas id="topologyCanvas"></canvas>
+
+        <!-- Devices -->
+        <div class="topology-devices">
+          <div class="net-device cloud" data-device="cloud">
+            <div class="device-icon">☁</div>
+            <span class="device-name">Cloud</span>
+            <span class="device-status live"></span>
+          </div>
+          <div class="net-device router" data-device="router">
+            <div class="device-icon">◉</div>
+            <span class="device-name">Router<br /><small>Cisco ISR</small></span>
+            <span class="device-status live"></span>
+          </div>
+          <div class="net-device firewall" data-device="firewall">
+            <div class="device-icon">▣</div>
+            <span class="device-name">Firewall<br /><small>ASA</small></span>
+            <span class="device-status live"></span>
+          </div>
+          <div class="net-device core-switch" data-device="coreswitch">
+            <div class="device-icon">⊞</div>
+            <span class="device-name">Core Switch<br /><small>Catalyst</small></span>
+            <span class="device-status live"></span>
+          </div>
+          <div class="net-device access-switch" data-device="accessswitch">
+            <div class="device-icon">⊟</div>
+            <span class="device-name">Access<br /><small>Switch</small></span>
+            <span class="device-status live"></span>
+          </div>
+          <div class="net-device server" data-device="server">
+            <div class="device-icon">⎔</div>
+            <span class="device-name">Server<br /><small>Rack</small></span>
+            <span class="device-status live"></span>
+          </div>
+          <div class="net-device client" data-device="client">
+            <div class="device-icon">🖥</div>
+            <span class="device-name">Clients<br /><small>Workstations</small></span>
+            <span class="device-status live"></span>
+          </div>
+          <div class="net-device frontend" data-device="frontend">
+            <div class="device-icon">🎨</div>
+            <span class="device-name">Frontend<br /><small>Web UI</small></span>
+            <span class="device-status live"></span>
+          </div>
+        </div>
+
+        <!-- Data packet animation container -->
+        <div class="packet-animation" id="packetContainer">
+          <span class="packet" style="--delay:0s">●</span>
+          <span class="packet" style="--delay:1.2s">●</span>
+          <span class="packet" style="--delay:2.5s">●</span>
+          <span class="packet" style="--delay:3.8s">●</span>
+          <span class="packet" style="--delay:5.1s">●</span>
+        </div>
+      </div>
+
+      <!-- Device Info Modal -->
+      <div class="device-modal" id="deviceModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-card">
+          <button class="modal-close" id="modalClose">✕</button>
+          <div class="modal-icon" id="modalIcon">◉</div>
+          <h3 class="modal-title" id="modalTitle">Device</h3>
+          <div class="modal-body" id="modalBody">
+            <p>Device information and experience details.</p>
+          </div>
+          <div class="modal-tags" id="modalTags"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── STATISTICS / NOC METRICS ─── -->
+    <section id="stats" class="section stats-section">
+      <div class="section-label" data-anim="fade-up">
+        <span class="label-line"></span>
+        <span class="label-text">NOC METRICS</span>
+        <span class="label-line"></span>
+      </div>
+      <h2 class="section-title" data-anim="fade-up">Performance Statistics</h2>
+      <p class="section-desc" data-anim="fade-up">Real-time network engineering metrics</p>
+
+      <div class="stats-grid">
+        <div class="stat-card" data-anim="fade-up">
+          <div class="stat-ring" data-percent="80"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="ring-bg"/><circle cx="50" cy="50" r="42" class="ring-fill" style="--p:80"/></svg></div>
+          <div class="stat-info"><span class="stat-number" data-count="12">0</span><span class="stat-label">Network Labs Completed</span></div>
+        </div>
+        <div class="stat-card" data-anim="fade-up">
+          <div class="stat-ring" data-percent="75"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="ring-bg"/><circle cx="50" cy="50" r="42" class="ring-fill" style="--p:75"/></svg></div>
+          <div class="stat-info"><span class="stat-number" data-count="8">0</span><span class="stat-label">Packet Tracer Projects</span></div>
+        </div>
+        <div class="stat-card" data-anim="fade-up">
+          <div class="stat-ring" data-percent="70"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="ring-bg"/><circle cx="50" cy="50" r="42" class="ring-fill" style="--p:70"/></svg></div>
+          <div class="stat-info"><span class="stat-number" data-count="6">0</span><span class="stat-label">Web Projects</span></div>
+        </div>
+        <div class="stat-card" data-anim="fade-up">
+          <div class="stat-ring" data-percent="65"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="ring-bg"/><circle cx="50" cy="50" r="42" class="ring-fill" style="--p:65"/></svg></div>
+          <div class="stat-info"><span class="stat-number" data-count="4">0</span><span class="stat-label">Robotics Projects</span></div>
+        </div>
+        <div class="stat-card" data-anim="fade-up">
+          <div class="stat-ring" data-percent="95"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="ring-bg"/><circle cx="50" cy="50" r="42" class="ring-fill" style="--p:95"/></svg></div>
+          <div class="stat-info"><span class="stat-number" data-count="500">0</span><span class="stat-label">Hours of Practice</span></div>
+        </div>
+        <div class="stat-card" data-anim="fade-up">
+          <div class="stat-ring" data-percent="60"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="ring-bg"/><circle cx="50" cy="50" r="42" class="ring-fill" style="--p:60"/></svg></div>
+          <div class="stat-info"><span class="stat-number" data-count="3">0</span><span class="stat-label">Certificates</span></div>
+        </div>
+        <div class="stat-card" data-anim="fade-up">
+          <div class="stat-ring" data-percent="70"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="ring-bg"/><circle cx="50" cy="50" r="42" class="ring-fill" style="--p:70"/></svg></div>
+          <div class="stat-info"><span class="stat-number" data-count="4">0</span><span class="stat-label">Volunteer Activities</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TIMELINE ─── -->
+    <section id="timeline" class="section timeline-section">
+      <div class="section-label" data-anim="fade-up">
+        <span class="label-line"></span>
+        <span class="label-text">CAREER PATH</span>
+        <span class="label-line"></span>
+      </div>
+      <h2 class="section-title" data-anim="fade-up">Network Engineering Journey</h2>
+      <p class="section-desc" data-anim="fade-up">From student to network professional</p>
+
+      <div class="timeline-container">
+        <div class="timeline-track"></div>
+        <div class="timeline-items">
+          <div class="timeline-node" data-anim="fade-up">
+            <div class="node-dot"><span>01</span></div>
+            <div class="node-content">
+              <h3>Computer Science Student</h3>
+              <p>Building a strong foundation in computing, algorithms, and systems design.</p>
+            </div>
+          </div>
+          <div class="timeline-node" data-anim="fade-up">
+            <div class="node-dot"><span>02</span></div>
+            <div class="node-content">
+              <h3>Started Programming</h3>
+              <p>Learned Python, JavaScript, and web technologies to complement networking skills.</p>
+            </div>
+          </div>
+          <div class="timeline-node" data-anim="fade-up">
+            <div class="node-dot"><span>03</span></div>
+            <div class="node-content">
+              <h3>Front-End Development</h3>
+              <p>Built modern web interfaces and dashboards for network visualization.</p>
+            </div>
+          </div>
+          <div class="timeline-node" data-anim="fade-up">
+            <div class="node-dot"><span>04</span></div>
+            <div class="node-content">
+              <h3>Robotics Projects</h3>
+              <p>Integrated hardware and software, applying networking principles to robotics.</p>
+            </div>
+          </div>
+          <div class="timeline-node" data-anim="fade-up">
+            <div class="node-dot"><span>05</span></div>
+            <div class="node-content">
+              <h3>Cisco CCNA Journey</h3>
+              <p>Deepening expertise in routing, switching, VLANs, OSPF, and network security.</p>
+            </div>
+          </div>
+          <div class="timeline-node" data-anim="fade-up">
+            <div class="node-dot"><span>06</span></div>
+            <div class="node-content">
+              <h3>Networking Projects</h3>
+              <p>Hands-on labs with enterprise networks, DHCP, NAT, ACLs, and inter-VLAN routing.</p>
+            </div>
+          </div>
+          <div class="timeline-node" data-anim="fade-up">
+            <div class="node-dot"><span>07</span></div>
+            <div class="node-content">
+              <h3>Future CCNP</h3>
+              <p>Advanced routing, switching, and troubleshooting for enterprise environments.</p>
+            </div>
+          </div>
+          <div class="timeline-node" data-anim="fade-up">
+            <div class="node-dot"><span>08</span></div>
+            <div class="node-content">
+              <h3>Future Cybersecurity</h3>
+              <p>Securing networks with firewalls, VPNs, and security-first design principles.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── VOLUNTEERING ─── -->
+    <section id="volunteering" class="section volunteering-section">
+      <div class="section-label" data-anim="fade-up">
+        <span class="label-line"></span>
+        <span class="label-text">LEADERSHIP</span>
+        <span class="label-line"></span>
+      </div>
+      <h2 class="section-title" data-anim="fade-up">Volunteering & Leadership</h2>
+      <p class="section-desc" data-anim="fade-up">Achievement cards from community and team involvement</p>
+
+      <div class="volunteer-grid">
+        <div class="volunteer-card" data-anim="fade-up" style="--i:0">
+          <div class="volunteer-icon">⚡</div>
+          <h3>Leadership</h3>
+          <p>Leading teams and driving projects to successful outcomes.</p>
+          <div class="volunteer-level">Expert</div>
+        </div>
+        <div class="volunteer-card" data-anim="fade-up" style="--i:1">
+          <div class="volunteer-icon">📋</div>
+          <h3>Event Organization</h3>
+          <p>Coordinating tech events, workshops, and networking meetups.</p>
+          <div class="volunteer-level">Advanced</div>
+        </div>
+        <div class="volunteer-card" data-anim="fade-up" style="--i:2">
+          <div class="volunteer-icon">🤝</div>
+          <h3>Team Coordination</h3>
+          <p>Aligning cross-functional teams toward shared technical goals.</p>
+          <div class="volunteer-level">Advanced</div>
+        </div>
+        <div class="volunteer-card" data-anim="fade-up" style="--i:3">
+          <div class="volunteer-icon">📢</div>
+          <h3>Public Relations</h3>
+          <p>Communicating technical concepts to diverse audiences.</p>
+          <div class="volunteer-level">Intermediate</div>
+        </div>
+        <div class="volunteer-card" data-anim="fade-up" style="--i:4">
+          <div class="volunteer-icon">📈</div>
+          <h3>Marketing</h3>
+          <p>Promoting events and initiatives through digital channels.</p>
+          <div class="volunteer-level">Intermediate</div>
+        </div>
+        <div class="volunteer-card" data-anim="fade-up" style="--i:5">
+          <div class="volunteer-icon">🌍</div>
+          <h3>Community Service</h3>
+          <p>Giving back through tech education and community support.</p>
+          <div class="volunteer-level">Advanced</div>
+        </div>
+        <div class="volunteer-card" data-anim="fade-up" style="--i:6">
+          <div class="volunteer-icon">💬</div>
+          <h3>Communication</h3>
+          <p>Clear and effective technical and interpersonal communication.</p>
+          <div class="volunteer-level">Expert</div>
+        </div>
+        <div class="volunteer-card" data-anim="fade-up" style="--i:7">
+          <div class="volunteer-icon">🎯</div>
+          <h3>Presentation</h3>
+          <p>Delivering engaging presentations and technical demos.</p>
+          <div class="volunteer-level">Advanced</div>
+        </div>
+        <div class="volunteer-card" data-anim="fade-up" style="--i:8">
+          <div class="volunteer-icon">🧩</div>
+          <h3>Team Management</h3>
+          <p>Managing team workflows, deadlines, and collaborative delivery.</p>
+          <div class="volunteer-level">Expert</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ACHIEVEMENTS ─── -->
+    <section class="section achievements-section">
+      <div class="section-label" data-anim="fade-up">
+        <span class="label-line"></span>
+        <span class="label-text">ACHIEVEMENTS</span>
+        <span class="label-line"></span>
+      </div>
+      <h2 class="section-title" data-anim="fade-up">Core Strengths & Badges</h2>
+      <p class="section-desc" data-anim="fade-up">Recognition of skills and personal attributes</p>
+
+      <div class="achievement-grid">
+        <div class="achievement-card" data-anim="fade-up" style="--i:0">
+          <div class="achievement-glow"></div>
+          <div class="achievement-content">
+            <span class="achievement-icon">🧠</span>
+            <h3>Problem Solver</h3>
+            <div class="achievement-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="achievement-card" data-anim="fade-up" style="--i:1">
+          <div class="achievement-glow"></div>
+          <div class="achievement-content">
+            <span class="achievement-icon">⚡</span>
+            <h3>Fast Learner</h3>
+            <div class="achievement-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="achievement-card" data-anim="fade-up" style="--i:2">
+          <div class="achievement-glow"></div>
+          <div class="achievement-content">
+            <span class="achievement-icon">🌐</span>
+            <h3>Network Enthusiast</h3>
+            <div class="achievement-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="achievement-card" data-anim="fade-up" style="--i:3">
+          <div class="achievement-glow"></div>
+          <div class="achievement-content">
+            <span class="achievement-icon">💻</span>
+            <h3>Web Developer</h3>
+            <div class="achievement-stars">★★★★☆</div>
+          </div>
+        </div>
+        <div class="achievement-card" data-anim="fade-up" style="--i:4">
+          <div class="achievement-glow"></div>
+          <div class="achievement-content">
+            <span class="achievement-icon">🤖</span>
+            <h3>Robotics Builder</h3>
+            <div class="achievement-stars">★★★★☆</div>
+          </div>
+        </div>
+        <div class="achievement-card" data-anim="fade-up" style="--i:5">
+          <div class="achievement-glow"></div>
+          <div class="achievement-content">
+            <span class="achievement-icon">👑</span>
+            <h3>Leadership</h3>
+            <div class="achievement-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="achievement-card" data-anim="fade-up" style="--i:6">
+          <div class="achievement-glow"></div>
+          <div class="achievement-content">
+            <span class="achievement-icon">📚</span>
+            <h3>Continuous Learner</h3>
+            <div class="achievement-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="achievement-card" data-anim="fade-up" style="--i:7">
+          <div class="achievement-glow"></div>
+          <div class="achievement-content">
+            <span class="achievement-icon">🔍</span>
+            <h3>Critical Thinker</h3>
+            <div class="achievement-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SKILLS (NOC DASHBOARD WIDGETS) ─── -->
+    <section id="about" class="section skills-section">
+      <div class="section-label" data-anim="fade-up">
+        <span class="label-line"></span>
+        <span class="label-text">TECHNICAL EXPERTISE</span>
+        <span class="label-line"></span>
+      </div>
+      <h2 class="section-title" data-anim="fade-up">Skills & Dashboard Widgets</h2>
+      <p class="section-desc" data-anim="fade-up">Network engineering capabilities in a monitoring dashboard layout</p>
+
+      <div class="skills-grid">
+        <div class="skill-widget" data-anim="fade-up">
+          <div class="widget-header"><span class="widget-dot"></span><span>ROUTING</span><span class="widget-badge">OSPF / EIGRP</span></div>
+          <div class="widget-body">
+            <div class="widget-meter"><div class="meter-fill" style="--w:92%"></div></div>
+            <div class="widget-stats"><span>Protocols: OSPF, EIGRP, BGP</span><span>92%</span></div>
+          </div>
+        </div>
+        <div class="skill-widget" data-anim="fade-up">
+          <div class="widget-header"><span class="widget-dot"></span><span>SWITCHING</span><span class="widget-badge">VLAN / STP</span></div>
+          <div class="widget-body">
+            <div class="widget-meter"><div class="meter-fill" style="--w:90%"></div></div>
+            <div class="widget-stats"><span>VLANs, Trunking, STP, EtherChannel</span><span>90%</span></div>
+          </div>
+        </div>
+        <div class="skill-widget" data-anim="fade-up">
+          <div class="widget-header"><span class="widget-dot"></span><span>SECURITY</span><span class="widget-badge">ACL / NAT</span></div>
+          <div class="widget-body">
+            <div class="widget-meter"><div class="meter-fill" style="--w:84%"></div></div>
+            <div class="widget-stats"><span>Access-lists, NAT, Firewall basics</span><span>84%</span></div>
+          </div>
+        </div>
+        <div class="skill-widget" data-anim="fade-up">
+          <div class="widget-header"><span class="widget-dot"></span><span>HTML / CSS</span><span class="widget-badge">FRONTEND</span></div>
+          <div class="widget-body">
+            <div class="widget-meter"><div class="meter-fill" style="--w:90%"></div></div>
+            <div class="widget-stats"><span>Semantic HTML, Flex/Grid, Animations</span><span>90%</span></div>
+          </div>
+        </div>
+        <div class="skill-widget" data-anim="fade-up">
+          <div class="widget-header"><span class="widget-dot"></span><span>JAVASCRIPT</span><span class="widget-badge">ES6+ / DOM</span></div>
+          <div class="widget-body">
+            <div class="widget-meter"><div class="meter-fill" style="--w:85%"></div></div>
+            <div class="widget-stats"><span>Vanilla JS, DOM, APIs, Three.js</span><span>85%</span></div>
+          </div>
+        </div>
+        <div class="skill-widget" data-anim="fade-up">
+          <div class="widget-header"><span class="widget-dot"></span><span>LIBRARIES</span><span class="widget-badge">GSAP / REACT</span></div>
+          <div class="widget-body">
+            <div class="widget-meter"><div class="meter-fill" style="--w:80%"></div></div>
+            <div class="widget-stats"><span>GSAP, Three.js, Particles.js, Lenis</span><span>80%</span></div>
+          </div>
+        </div>
+        <div class="skill-widget" data-anim="fade-up">
+          <div class="widget-header"><span class="widget-dot"></span><span>IPv6</span><span class="widget-badge">DUAL STACK</span></div>
+          <div class="widget-body">
+            <div class="widget-meter"><div class="meter-fill" style="--w:78%"></div></div>
+            <div class="widget-stats"><span>Dual-stack, addressing, transition</span><span>78%</span></div>
+          </div>
+        </div>
+        <div class="skill-widget" data-anim="fade-up">
+          <div class="widget-header"><span class="widget-dot"></span><span>TROUBLESHOOTING</span><span class="widget-badge">CISCO CLI</span></div>
+          <div class="widget-body">
+            <div class="widget-meter"><div class="meter-fill" style="--w:90%"></div></div>
+            <div class="widget-stats"><span>Debug, show commands, packet capture</span><span>90%</span></div>
+          </div>
+        </div>
+        <div class="skill-widget" data-anim="fade-up">
+          <div class="widget-header"><span class="widget-dot"></span><span>LEARNING</span><span class="widget-badge">GROWTH</span></div>
+          <div class="widget-body">
+            <div class="widget-meter"><div class="meter-fill" style="--w:96%"></div></div>
+            <div class="widget-stats"><span>Continuous skill development</span><span>96%</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PROJECTS ─── -->
+    <section class="section projects-section">
+      <div class="section-label" data-anim="fade-up">
+        <span class="label-line"></span>
+        <span class="label-text">FEATURED DEPLOYMENTS</span>
+        <span class="label-line"></span>
+      </div>
+      <h2 class="section-title" data-anim="fade-up">Network Projects</h2>
+      <p class="section-desc" data-anim="fade-up">Hands-on labs and configurations</p>
+
+      <div class="projects-grid">
+        <div class="project-card" data-anim="fade-up">
+          <div class="project-badge">LAB</div>
+          <h3>Enterprise Network</h3>
+          <p>Multi-area LAN/WAN with routing, switching, and secure communication flow.</p>
+          <div class="project-tags"><span>OSPF</span><span>VLAN</span><span>ACL</span></div>
+        </div>
+        <div class="project-card" data-anim="fade-up">
+          <div class="project-badge">LAB</div>
+          <h3>VLAN & Inter-VLAN Routing</h3>
+          <p>Segmented network access with department-level communication.</p>
+          <div class="project-tags"><span>VLAN</span><span>Trunk</span><span>Router-on-Stick</span></div>
+        </div>
+        <div class="project-card" data-anim="fade-up">
+          <div class="project-badge">LAB</div>
+          <h3>OSPF Routing Project</h3>
+          <p>Dynamic routing between network nodes for path selection and redundancy.</p>
+          <div class="project-tags"><span>OSPF</span><span>Redistribution</span><span>Cost</span></div>
+        </div>
+        <div class="project-card" data-anim="fade-up">
+          <div class="project-badge">LAB</div>
+          <h3>IPv6 Implementation</h3>
+          <p>Dual-stack and transition strategies with modern addressing.</p>
+          <div class="project-tags"><span>IPv6</span><span>Dual-Stack</span><span>SLAAC</span></div>
+        </div>
+        <div class="project-card" data-anim="fade-up">
+          <div class="project-badge">LAB</div>
+          <h3>DHCP Configuration</h3>
+          <p>Automated host addressing with scope redundancy.</p>
+          <div class="project-tags"><span>DHCP</span><span>IPAM</span><span>Relay</span></div>
+        </div>
+        <div class="project-card" data-anim="fade-up">
+          <div class="project-badge">LAB</div>
+          <h3>Network Security Lab</h3>
+          <p>Access control, security policies, and threat mitigation.</p>
+          <div class="project-tags"><span>ACL</span><span>NAT</span><span>Firewall</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FRONTEND PROJECTS ─── -->
+    <section id="frontend-projects" class="section projects-section frontend-section">
+      <div class="section-label" data-anim="fade-up">
+        <span class="label-line"></span>
+        <span class="label-text">FRONTEND DEPLOYMENTS</span>
+        <span class="label-line"></span>
+      </div>
+      <h2 class="section-title" data-anim="fade-up">Frontend Projects</h2>
+      <p class="section-desc" data-anim="fade-up">Modern web interfaces and interactive applications</p>
+
+      <div class="projects-grid">
+        <div class="project-card" data-anim="fade-up">
+          <div class="project-badge frontend-badge">SITE</div>
+          <h3>NOC Dashboard v3</h3>
+          <p>Interactive portfolio with 3D globe, terminal emulator, real-time NOC metrics, and network topology visualizer.</p>
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>JS</span><span>Three.js</span></div>
+        </div>
+        <div class="project-card" data-anim="fade-up">
+          <div class="project-badge frontend-badge">SITE</div>
+          <h3>Network Topology Visualizer</h3>
+          <p>Interactive network device map with live packet animation, connection lines canvas, and detailed device modals.</p>
+          <div class="project-tags"><span>Canvas</span><span>GSAP</span><span>DOM</span></div>
+        </div>
+        <div class="project-card" data-anim="fade-up">
+          <div class="project-badge frontend-badge">APP</div>
+          <h3>CLI Terminal Simulator</h3>
+          <p>Fully functional in-browser terminal with command parsing, typing effects, and custom command handlers.</p>
+          <div class="project-tags"><span>JavaScript</span><span>CSS</span><span>DOM</span></div>
+        </div>
+        <div class="project-card" data-anim="fade-up">
+          <div class="project-badge frontend-badge">UI</div>
+          <h3>Animated Analytics Dashboard</h3>
+          <p>Real-time data display with animated ring counters, progress meters, staggered scroll triggers, and live clocks.</p>
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>ScrollTrigger</span></div>
+        </div>
+        <div class="project-card" data-anim="fade-up">
+          <div class="project-badge frontend-badge">UI</div>
+          <h3>Particle Web Experience</h3>
+          <p>Immersive landing page featuring a Three.js 3D globe, particles.js effects, and Lenis smooth scrolling.</p>
+          <div class="project-tags"><span>Three.js</span><span>GSAP</span><span>Lenis</span></div>
+        </div>
+        <div class="project-card" data-anim="fade-up">
+          <div class="project-badge frontend-badge">SITE</div>
+          <h3>Responsive Portfolio UI</h3>
+          <p>Dark-themed personal brand site with glassmorphism, CSS Grid layouts, responsive breakpoints, and scroll animations.</p>
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>Responsive</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CONTACT / SECURE COMM ─── -->
+    <section id="contact" class="section contact-section">
+      <div class="section-label" data-anim="fade-up">
+        <span class="label-line"></span>
+        <span class="label-text">SECURE COMMUNICATION</span>
+        <span class="label-line"></span>
+      </div>
+      <h2 class="section-title" data-anim="fade-up">Establish Connection</h2>
+      <p class="section-desc" data-anim="fade-up">Encrypted channel — your message is safe</p>
+
+      <div class="contact-grid">
+        <div class="contact-info" data-anim="fade-up">
+          <div class="contact-channel">
+            <span class="channel-icon">✉</span>
+            <div><span class="channel-label">EMAIL</span><a href="mohamed1tarek12@icloud.com" class="channel-value">mohamed1tarek12@icloud.com</a></div>
+          </div>
+          <div class="contact-channel">
+            <span class="channel-icon">📞</span>
+            <div><span class="channel-label">PHONE</span><span class="channel-value">
+             <a href="tel:+201143117291">
+                     +201143117291
+                </a></span></div>
+          </div>
+          <div class="contact-channel">
+            <span class="channel-icon">📍</span>
+            <div><span class="channel-label">LOCATION</span><span class="channel-value">Bani suef, Egypt</span></div>
+          </div>
+          <div class="contact-channel">
+            <span class="channel-icon">🔗</span>
+            <div><span class="channel-label">LINKEDIN</span><a href="#" class="channel-value">linkedin.com/in/mohamedtarek</a></div>
+          </div>
+          <div class="contact-channel">
+            <span class="channel-icon">⌨</span>
+            <div><span class="channel-label">GITHUB</span><a href="https://github.com/endmohamedtarek12" class="channel-value">github.com/mohamedtarek</a></div>
+          </div>
+        </div>
+        <form class="contact-form" data-anim="fade-up" id="contactForm">
+          <div class="form-glow"></div>
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+          <textarea placeholder="Your Message" rows="4" required></textarea>
+          <button type="submit" class="btn btn-primary">
+            <span class="btn-icon">➤</span> Transmit Message
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════════════════════════════════════
+       FOOTER — SYSTEM STATUS BAR
+       ══════════════════════════════════════════════ -->
+  <footer class="noc-footer">
+    <div class="footer-inner">
+      <div class="footer-status">
+        <span class="status-led"></span>
+        <span id="liveTime">--:--:--</span>
+        <span class="footer-sep">|</span>
+        <span>UPTIME: <span id="uptime">00:00:00</span></span>
+        <span class="footer-sep">|</span>
+        <span>STATUS: <span class="status-ok">ONLINE</span></span>
+      </div>
+      <div class="footer-copy">
+        © 2026 MOHAMED TAREK — NOC DASHBOARD v3.2.1
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════
+       SCRIPTS
+       ══════════════════════════════════════════════ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
+
